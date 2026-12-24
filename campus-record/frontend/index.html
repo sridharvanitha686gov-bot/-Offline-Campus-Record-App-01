@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance | Campus Record</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<script type="module" src="js/app.js"></script>
+<body>
+<header><div class="wrap bar">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 11 16 4l14 7-14 7zM7 14v9q9 7 18 0v-9m5-3v11"/></svg>
+<div>Campus Record<small>Local database</small></div>
+<time id="today"></time>
+<span id="connection" class="badge"></span>
+<div id="queue"><span id="pending"></span><small id="last"></small></div>
+<button id="sync" disabled>Sync now</button></div></header>
+<main class="wrap">
+<p id="offline" hidden>You're offline. Records are saved on this device. Supabase is not connected.</p>
+<div class="bar heading"><h1>Attendance</h1>
+</div>
+<div id="notice" role="status"><span id="message"></span><button id="retry" hidden>Retry</button></div>
+<section id="stats" aria-label="Attendance totals"></section>
+<section class="panel">
+<div class="bar"><h2>Attendance register</h2>
+<button id="add" class="primary" disabled>+ Add attendance</button></div>
+<div id="tools">
+<input id="search" type="search" aria-label="Search records" placeholder="Search by student ID or name">
+<input id="day" type="date" aria-label="Filter by date">
+<select id="course" aria-label="Filter by class"><option value="">Class / Subject</option></select>
+<select id="attendance" aria-label="Filter by attendance"><option value="">All statuses</option><option>Present</option><option>Absent</option><option>Late</option></select>
+<select id="filter" aria-label="Filter by sync status"><option value="">All sync states</option><option>Pending</option><option>Synced</option></select>
+<button id="clear">Clear filters</button>
+</div>
+<div class="row labels"><span>Student</span><span>Class / Subject</span><span>Date</span><span>Status</span><span>Sync</span><span>Actions</span></div>
+<div id="state" role="status">Loading records…</div>
+<ul id="records" aria-label="Attendance records"></ul>
+<footer class="bar"><span id="count" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></footer>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="title">
+<form id="entry" novalidate>
+<h2 id="title">Add attendance</h2>
+<label>Student ID<input id="student_id" required maxlength="60" placeholder="e.g. STU101"></label>
+<label>Student name<input id="student_name" required maxlength="100" placeholder="Full name"></label>
+<label>Class / Subject<input id="course_name" required maxlength="100" placeholder="e.g. CS 2A / Algorithms"></label>
+<label>Date<input id="date" type="date" required></label>
+<fieldset><legend>Attendance status</legend>
+<label><input type="radio" name="status" value="Present" required>Present</label>
+<label><input type="radio" name="status" value="Absent" required>Absent</label>
+<label><input type="radio" name="status" value="Late" required>Late</label>
+</fieldset>
+<div id="feedback" role="alert"></div>
+<div class="buttons"><button type="button" id="cancel">Cancel</button><button id="save" class="primary">Save</button></div>
+</form></dialog>
+<dialog id="confirmDelete" aria-labelledby="question"><h2 id="question">Delete attendance?</h2><p id="target"></p>
+<div id="deleteError" role="alert"></div><div class="buttons"><button id="keep" autofocus>Cancel</button><button id="remove">Delete record</button></div></dialog>
+</body></html>

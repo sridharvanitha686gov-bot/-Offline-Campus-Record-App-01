@@ -1,0 +1,61 @@
+.wrap{width:min(1180px,93%);margin:auto}
+.bar,.buttons,.actions,.person,header .bar{display:flex;align-items:center;gap:10px}
+header{background:#142441;color:white;font-size:20px;font-weight:650;letter-spacing:-.5px}
+header .bar{min-height:86px;padding:14px 0}
+header svg{width:35px;height:35px;color:#66e0bf}
+.heading{margin:35px 0 24px;justify-content:space-between}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:26px}
+.panel{margin-bottom:40px;overflow:hidden}
+.panel>.bar{padding:20px 24px}
+#tools{display:flex;gap:10px;flex-wrap:wrap;padding:0 24px 21px;font-size:14px}
+#search{flex:2 1 250px}
+#tools select,#day{flex:1 1 130px;max-width:100%}
+.row{display:grid;align-items:center;grid-template-columns:1.65fr 1.35fr 1fr .85fr .85fr 80px;gap:12px;padding:13px 24px;border-top:1px solid #e7ebf2;overflow-wrap:anywhere}
+footer{border-top:1px solid #e7ebf2}
+#count{margin-right:auto}
+header small,#today{display:block;color:#cfdaef;font-size:13px;font-weight:400;letter-spacing:0}
+header .bar,.panel>.bar,.heading{flex-wrap:wrap}
+#today{margin-left:14px}
+#queue{font-size:14px;letter-spacing:0}
+#connection,#add{margin-left:auto}
+header #sync{margin-left:8px}
+@media(max-width:1060px){
+.metric{padding:13px;column-gap:8px}
+.metric svg{width:35px;height:35px;padding:7px}
+.row{padding:12px;gap:7px}
+#today{margin-left:0}
+}
+@media(max-width:920px){
+#stats{grid-template-columns:repeat(3,1fr);gap:10px}
+#today{order:5;width:100%}
+.row{grid-template-columns:minmax(0,1fr) auto;padding:16px;gap:7px}
+.labels{display:none}
+.person{grid-column:1}
+.row .badge{grid-area:1/2;justify-self:end}
+.row .badge:nth-child(5){grid-area:2/2}
+.actions{grid-area:3/2;justify-self:end}
+.panel>.bar,#tools{padding:15px}
+#tools{padding-top:0}
+}
+@media(max-width:720px){
+#today{display:block;order:5;width:100%}
+header .bar{gap:9px}
+header #sync{margin-left:auto}
+#queue{width:55%}
+#stats{grid-template-columns:1fr 1fr}
+.metric:last-child{grid-column:span 2}
+.panel h2{width:100%}
+
+#add{margin-left:auto}
+}
+@media(max-width:540px){
+.heading{margin:20px 0 14px}
+h1{font-size:28px}h2{font-size:18px}
+header{font-size:17px}
+.metric{padding:12px 9px}
+.metric span{font-size:12px}.metric strong{font-size:24px}
+#add,footer button{padding:10px 8px;font-size:13px}
+dialog{padding:16px}
+fieldset{flex-wrap:wrap}
+fieldset label{min-width:78px;font-size:13px}
+}
