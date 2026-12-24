@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance | Campus Record</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="attendance-service.js"></script>
+<script defer src="app.js"></script>
+<header><div class="wrap">
+  <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6v1H2zM5 13v5m5-5v5m4-5v5m5-5v5M2 21h20"/></svg></span>
+  Campus Record
+  <small>Local preview</small>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <h1>Attendance</h1>
+    <label class="toggle"><input type="checkbox" id="samples" checked> Show sample records</label>
+  </div>
+  <p>New entries stay in this browser. Synced labels are for demonstration only.</p>
+  <div class="stats" aria-label="Attendance totals">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Present<strong id="Present">–</strong></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6-6 6"/></svg>Absent<strong id="Absent">–</strong></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Pending<strong id="Pending">–</strong></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a5 5 0 01-1-10 7 7 0 0113 1 4.5 4.5 0 010 9M9 16l3 3 5-6"/></svg>Synced<strong id="Synced">–</strong></div>
+  </div>
+  <div class="grid">
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 016-6h2a6 6 0 016 6v2M19 7v6m-3-3h6"/></svg>Add Attendance</h2>
+      <form id="entry">
+        <label for="student">Student name or ID</label>
+        <input id="student" placeholder="Enter a name or ID" required pattern=".*\S.*" title="Enter a name or ID with at least one non-space character.">
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+        <fieldset><legend>Attendance status</legend>
+          <label><input type="radio" name="status" value="Present" required>Present</label>
+          <label><input type="radio" name="status" value="Absent" required>Absent</label>
+        </fieldset>
+        <details open>
+          <summary>Additional details (optional)</summary>
+          <label for="group">Class or section</label>
+          <input id="group" maxlength="60" placeholder="e.g. BSc CS · A">
+          <label for="subject">Subject</label>
+          <input id="subject" maxlength="80" placeholder="e.g. Data Structures">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="2" maxlength="300" placeholder="Add a short remark"></textarea>
+        </details>
+        <button id="save">Save attendance</button>
+      </form>
+      <div id="feedback" role="status"></div>
+    </section>
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 10v11M3 15h18"/></svg>Attendance Records <span id="count" aria-live="polite"></span></h2>
+      <div class="tools">
+        <input id="search" type="search" aria-label="Search by student, class, subject or notes" placeholder="Search records">
+        <select id="attendance" aria-label="Filter by attendance"><option value="">All attendance</option><option>Present</option><option>Absent</option></select>
+        <select id="filter" aria-label="Filter by sync status"><option value="">All sync states</option><option>Pending</option><option>Synced</option></select>
+      </div>
+      <button id="clear" hidden>Clear filters</button>
+      <div id="state" role="status">Loading attendance records…</div>
+      <button id="retry" hidden>Retry loading</button>
+      <ul id="records" aria-label="Attendance records"></ul>
+    </section>
+  </div>
+</main>
+</html>
+
+
