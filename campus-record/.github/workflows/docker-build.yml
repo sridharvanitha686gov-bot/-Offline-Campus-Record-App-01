@@ -1,0 +1,25 @@
+
+name: Campus Record Docker CI
+
+on:
+  push:
+    branches:
+      - feature/docker-cicd-api
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t campus-backend:v1 .
+
+      - name: Verify Docker image
+        run: docker images
