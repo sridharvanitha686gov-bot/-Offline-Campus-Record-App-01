@@ -105,7 +105,7 @@ retry.onclick = load;
 clearFilters.onclick = resetFilters;
 samples.onchange = attendance.onchange = search.oninput = filter.onchange = render;
 load();
-
+window.addEventListener('attendance-updated', load);
 
 
 

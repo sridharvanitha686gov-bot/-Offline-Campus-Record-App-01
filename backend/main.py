@@ -1,3 +1,4 @@
+
 import os
 from datetime import date
 from fastapi import FastAPI, HTTPException
@@ -17,9 +18,10 @@ if not SUPABASE_URL or not SUPABASE_KEY:
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 app = FastAPI(title="Offline Campus Record API")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:8164"],
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -29,6 +31,7 @@ class Attendance(BaseModel):
     student: str
     date: date
     status: str
+    client_id: str | None = None
     group_name: str | None = None
     subject: str | None = None
     notes: str | None = None
@@ -59,11 +62,22 @@ def add_attendance(record: Attendance):
         raise HTTPException(status_code=400, detail="Invalid attendance status")
 
     try:
-        response = (
-            supabase.table("attendance")
-            .insert(record.model_dump(mode="json"))
-            .execute()
-        )
+        payload = record.model_dump(mode="json", exclude_none=True)
+
+        if record.client_id:
+            response = (
+                supabase.table("attendance")
+                .upsert(payload, on_conflict="client_id")
+                .execute()
+            )
+        else:
+            response = (
+                supabase.table("attendance")
+                .insert(payload)
+                .execute()
+            )
+
         return response.data
+
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
