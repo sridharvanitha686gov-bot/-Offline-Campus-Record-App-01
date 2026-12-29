@@ -1,5 +1,5 @@
 
-const API_URL = 'http://127.0.0.1:8081';
+const API_URL = '';
 
 const attendanceService = (() => {
   async function request(endpoint, options = {}) {
